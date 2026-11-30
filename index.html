@@ -343,6 +343,111 @@
     .detail-row strong { display: block; margin-bottom: 3px; font-size: 13.5px; }
     .detail-row span { color: var(--muted); font-size: 12.5px; }
 
+    /* Calendar Card */
+    .cal-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px 14px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cal-title { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+    .cal-legend {
+      display: flex;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .cal-legend span { display: inline-flex; align-items: center; gap: 3px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .dot.contest { background: var(--pink); }
+    .dot.survey { background: var(--blue); }
+    .dot.life { background: var(--amber); }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .cal-weekdays div:first-child { color: #DC2626; }
+    .cal-weekdays div:last-child { color: #2563EB; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-cell {
+      min-height: 48px;
+      border-radius: 11px;
+      padding: 4px 3px;
+      background: #FAF8F5;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .cal-cell.empty { background: transparent; cursor: default; }
+    .cal-cell.has-event { background: #FFF; border-color: var(--line); }
+    .cal-cell.today { border-color: var(--pink); background: var(--pink-soft); }
+    .cal-cell.selected { border-color: var(--ink); box-shadow: 0 2px 8px rgba(43,36,32,0.1); }
+    .cal-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .cal-cell.sun .cal-num { color: #DC2626; }
+    .cal-cell.sat .cal-num { color: #2563EB; }
+    .cal-dots {
+      display: flex;
+      gap: 2.5px;
+      margin-top: 3px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .cal-badge {
+      margin-top: 2px;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.1;
+      padding: 1px 3px;
+      border-radius: 4px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cal-badge.contest { background: var(--pink-soft); color: var(--pink); }
+    .cal-badge.survey { background: var(--blue-soft); color: var(--blue); }
+    .cal-badge.life { background: var(--amber-soft); color: #B45309; }
+
+    .cal-detail {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #FAF8F5;
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+    }
+    .cal-detail-date { font-weight: 800; font-size: 13px; margin-bottom: 5px; }
+    .cal-detail-item { margin-top: 4px; color: var(--ink); }
+    .cal-detail-item small { color: var(--muted); display: block; font-size: 11.5px; }
+
     @media (max-width: 380px) {
       .kpis { grid-template-columns: repeat(2, 1fr); }
       .grid { grid-template-columns: 1fr; }
@@ -395,6 +500,22 @@
         <div class="alert-title">오늘(11/30) 쇼핑 커넥트 정산 계좌 등록 마감일</div>
         <div class="alert-desc">매월 1~3일은 등록이 막혀요. 12월 초 정산 공백 없이 받으시려면 오늘 안에 등록하시는 게 좋아요!</div>
       </div>
+    </section>
+
+    <section class="cal-card">
+      <div class="cal-head">
+        <div class="cal-title">📅 2026년 12월 한눈에 달력</div>
+        <div class="cal-legend">
+          <span><i class="dot contest"></i>공모전</span>
+          <span><i class="dot survey"></i>설문·체험단</span>
+          <span><i class="dot life"></i>생활마감</span>
+        </div>
+      </div>
+      <div class="cal-weekdays">
+        <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+      </div>
+      <div id="calGrid" class="cal-grid"></div>
+      <div id="calDetail" class="cal-detail"></div>
     </section>
 
     <section class="grid">
@@ -594,6 +715,108 @@
         ]
       }
     };
+
+    const CALENDAR_2026_12 = {
+      1: [
+        { type: 'survey', short: '식약처·수영', title: '식약처 퀴즈 · 수영구육종지 발표', desc: '14:00 발표 확인 · 다음 고객센터 답변 확인' },
+        { type: 'life', short: '이학수시작', title: '이학수 한옥집김치찜 체험 시작', desc: '12/1~12/15 (방문 2~3일 전 문자 예약 필수)' }
+      ],
+      2: [
+        { type: 'life', short: '장난감반납', title: '남구 장난감도서관 반납일', desc: '09:00 반납 알림' },
+        { type: 'survey', short: '과기·닥터펩티', title: '과기정통부 유튜브 · 닥터펩티 2건 발표', desc: '디에이블 · 갓잇 해리단길점 18:00 재확인' }
+      ],
+      3: [
+        { type: 'life', short: '토너반품기한', title: '삼성 재생토너(36,500원) 반품 기한', desc: '11/25·27 설문 다수(DMZ 등) 14:00 발표 확인' },
+        { type: 'survey', short: '설문발표', title: '11/25·27 설문 다수 발표', desc: '14:00 일괄 확인' }
+      ],
+      4: [
+        { type: 'survey', short: '대거발표', title: 'SGIS·성평등·국가데이터처 등 대거 발표', desc: '농촌진흥청·신회위·대한민국정부·보네우리 자동확정' }
+      ],
+      5: [
+        { type: 'life', short: '맘가이드', title: '맘가이드 샴푸앤바스 리뷰 리마인드', desc: '마감일 12/7' }
+      ],
+      7: [
+        { type: 'life', short: '맘가이드마감', title: '맘가이드 샴푸앤바스 리뷰 마감', desc: '기한 내 등록 확인' }
+      ],
+      8: [
+        { type: 'life', short: '라쉼마감', title: '라쉼 장벽크림 후기 마감', desc: '카페+블로그+인스타 3종 후기' },
+        { type: 'survey', short: 'LGU+·설문', title: 'LG유플러스 가습기 · 11/29 설문 발표', desc: '해리단길 히봉 발표 포함' }
+      ],
+      9: [
+        { type: 'survey', short: '11/27설문', title: '11/27 설문 발표 확인', desc: '14:00 확인' }
+      ],
+      10: [
+        { type: 'contest', short: '서울인재', title: '🎨 서울미래인재재단 캐릭터 발표', desc: '14:00 발표 확인' },
+        { type: 'life', short: '김치찜리마인드', title: '이학수 한옥집김치찜 리뷰 리마인드', desc: '마감 12/15' }
+      ],
+      11: [
+        { type: 'contest', short: '서해구N행시', title: '🎨 인천서해구시설공단 N행시 2편 발표', desc: '14:00 공단 공지·메일 확인' }
+      ],
+      12: [
+        { type: 'survey', short: '산업인력', title: '한국산업인력공단 설문 발표', desc: '14:00 확인' }
+      ],
+      14: [
+        { type: 'survey', short: '설문발표', title: '11/27·29 설문 발표 확인', desc: '14:00 확인' }
+      ],
+      15: [
+        { type: 'life', short: '김치찜마감', title: '이학수 한옥집김치찜 리뷰 마감', desc: '12/1~12/15 체험 완료 필요' }
+      ],
+      18: [
+        { type: 'contest', short: '경륜·밀양', title: '🎨 경륜경정 슬로건 · 밀양아리랑 AI 포스터 발표', desc: '14:00 확인 + 11/29 설문 발표' }
+      ],
+      23: [
+        { type: 'survey', short: '11/27설문', title: '11/27 설문 마지막 발표 + 교육부 리마인드', desc: '교육부 상품권 마감 D-2' }
+      ],
+      24: [
+        { type: 'contest', short: '단종문화제', title: '🎨 단종문화제 슬로건 발표', desc: '14:00 확인' }
+      ],
+      25: [
+        { type: 'life', short: '상품권마감', title: '교육부 상품권 1만 원 사용 마감', desc: '09:00 알림' }
+      ],
+      26: [
+        { type: 'contest', short: '세종웹툰', title: '🎨 세종 『AI 불씨』 6컷 웹툰 본선 발표', desc: '12/20까지 수정 가능' }
+      ]
+    };
+
+    let selectedDay = 1;
+    function renderCalendar() {
+      const grid = document.getElementById('calGrid');
+      // 2026-12-01 is Tuesday (Sun=0, Mon=1, Tue=2)
+      let html = '';
+      for (let i = 0; i < 2; i++) html += '<div class="cal-cell empty"></div>';
+      for (let d = 1; d <= 31; d++) {
+        const dow = (2 + d - 1) % 7;
+        const events = CALENDAR_2026_12[d] || [];
+        const cls = [
+          'cal-cell',
+          dow === 0 ? 'sun' : dow === 6 ? 'sat' : '',
+          events.length ? 'has-event' : '',
+          d === 1 ? 'today' : '',
+          d === selectedDay ? 'selected' : ''
+        ].filter(Boolean).join(' ');
+        const first = events[0];
+        const dots = events.map(e => `<i class="dot ${e.type}"></i>`).join('');
+        const badge = first ? `<div class="cal-badge ${first.type}">${first.short}</div>` : '';
+        html += `<div class="${cls}" onclick="selectDay(${d})"><div class="cal-num">${d}</div>${dots ? `<div class="cal-dots">${dots}</div>` : ''}${badge}</div>`;
+      }
+      grid.innerHTML = html;
+
+      const detail = document.getElementById('calDetail');
+      const list = CALENDAR_2026_12[selectedDay] || [];
+      if (!list.length) {
+        detail.innerHTML = `<div class="cal-detail-date">12월 ${selectedDay}일</div><div class="cal-detail-item"><small>등록된 발표·마감 일정이 없어요.</small></div>`;
+      } else {
+        detail.innerHTML = `<div class="cal-detail-date">12월 ${selectedDay}일 일정 (${list.length}건)</div>` +
+          list.map(e => `<div class="cal-detail-item"><strong>${e.title}</strong><small>${e.desc}</small></div>`).join('');
+      }
+    }
+
+    function selectDay(d) {
+      selectedDay = d;
+      renderCalendar();
+    }
+
+    renderCalendar();
 
     function openModal(key) {
       const data = DETAILS[key];
