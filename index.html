@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="비서실장 오피스" />
+  <title>비서실장 오피스</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --card: #FFFFFF;
+      --ink: #2B2420;
+      --muted: #7C7169;
+      --line: #EFE7DC;
+      --pink: #E94B8B;
+      --pink-soft: #FFF0F6;
+      --amber: #F59E0B;
+      --amber-soft: #FEF7E6;
+      --green: #16A34A;
+      --green-soft: #ECFDF3;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --purple: #7C3AED;
+      --purple-soft: #F5F3FF;
+      --shadow: 0 8px 24px rgba(43, 36, 32, 0.06);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding: 16px 14px 40px;
+    }
+
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 4px 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #FF5D9E, #F59E0B);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(233, 75, 139, 0.25);
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .hero img {
+      display: block;
+      width: 100%;
+      height: 196px;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+    .speech {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      max-width: 315px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      padding: 10px 13px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    .speech-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--pink);
+      margin-bottom: 2px;
+    }
+    .speech-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .speech-text em {
+      font-style: normal;
+      color: var(--pink);
+    }
+
+    /* KPI Strip */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(43, 36, 32, 0.04);
+    }
+    .kpi-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+    }
+    .kpi-val.accent { color: var(--pink); }
+    .kpi-val.green { color: var(--green); }
+    .kpi-label {
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Alert Banner */
+    .alert-bar {
+      background: linear-gradient(135deg, #FFF1F2, #FFFBEB);
+      border: 1px solid #FECDD3;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .alert-icon { font-size: 18px; line-height: 1.2; }
+    .alert-body { font-size: 13px; }
+    .alert-title { font-weight: 800; color: #BE123C; }
+    .alert-desc { color: #574A44; margin-top: 2px; font-size: 12.5px; }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 174px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .card:active { transform: scale(0.98); }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tag-pink { background: var(--pink-soft); color: var(--pink); }
+    .tag-green { background: var(--green-soft); color: var(--green); }
+    .tag-amber { background: var(--amber-soft); color: #B45309; }
+    .tag-blue { background: var(--blue-soft); color: var(--blue); }
+    .tag-purple { background: var(--purple-soft); color: var(--purple); }
+
+    .card-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 12.5px;
+      color: #4A403A;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .item-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .item-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .item-meta.ok { color: var(--green); }
+    .item-meta.warn { color: #DC2626; }
+
+    .card-foot {
+      margin-top: 12px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Modal Sheet */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 18, 14, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 26px;
+      padding: 20px 18px 24px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
+      animation: up 0.18s ease-out;
+    }
+    @keyframes up {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 17px; font-weight: 800; }
+    .close-btn {
+      border: none;
+      background: #F3EFE9;
+      color: var(--ink);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .detail-row {
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: #FAF8F5;
+      border: 1px solid var(--line);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .detail-row strong { display: block; margin-bottom: 3px; font-size: 13.5px; }
+    .detail-row span { color: var(--muted); font-size: 12.5px; }
+
+    @media (max-width: 380px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">🩷</div>
+        <span>비서실장 오피스</span>
+      </div>
+      <div class="live-pill">
+        <span class="live-dot"></span>
+        <span>LIVE · 11.30 20:32</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <img src="assets/banner.png" alt="비서실장 오피스 배너" />
+      <div class="speech">
+        <div class="speech-name">🩷 비서실장</div>
+        <div class="speech-text">오늘 티스토리 <em>2편 발행</em>했고, 당첨 <em>4건</em> 일정 챙기는 중이에요!</div>
+      </div>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="kpi-val accent">~10만 원</div>
+        <div class="kpi-label">누적 실익</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val green">4건</div>
+        <div class="kpi-label">당첨 현황</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">2편</div>
+        <div class="kpi-label">오늘 티스토리</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">298.4만</div>
+        <div class="kpi-label">11월 쿠팡</div>
+      </div>
+    </section>
+
+    <section class="alert-bar">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-body">
+        <div class="alert-title">오늘(11/30) 쇼핑 커넥트 정산 계좌 등록 마감일</div>
+        <div class="alert-desc">매월 1~3일은 등록이 막혀요. 12월 초 정산 공백 없이 받으시려면 오늘 안에 등록하시는 게 좋아요!</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card" onclick="openModal('tistory')">
+        <div>
+          <div class="card-head">
+            <div class="card-title">📝 티스토리</div>
+            <span class="tag tag-green">오늘 2편</span>
+          </div>
+          <ul class="card-list">
+            <li><span class="item-name">연말정산 인적공제</span><span class="item-meta ok">발행완료</span></li>
+            <li><span class="item-name">가습기 정수기 물 주의</span><span class="item-meta ok">발행완료</span></li>
+            <li><span class="item-name">구글 색인 생성 요청</span><span class="item-meta ok">2편 완료</span></li>
+            <li><span class="item-name">다음(Daum) 누락 문의</span><span class="item-meta">12/1 확인</span></li>
+          </ul>
+        </div>
+        <div class="card-foot"><span>상세 보기</span><span>→</span></div>
+      </article>
+
+      <article class="card" onclick="openModal('naver')">
+        <div>
+          <div class="card-head">
+            <div class="card-title">🌿 네이버 블로그</div>
+            <span class="tag tag-amber">임시저장 1</span>
+          </div>
+          <ul class="card-list">
+            <li><span class="item-name">온더힐 해운대 카페</span><span class="item-meta warn">발행 대기</span></li>
+            <li><span class="item-name">부산 롯데월드 후기</span><span class="item-meta ok">발행완료</span></li>
+            <li><span class="item-name">드시모네 유산균 1년</span><span class="item-meta ok">발행완료</span></li>
+            <li><span class="item-name">양산 키즈리움</span><span class="item-meta">임시저장</span></li>
+          </ul>
+        </div>
+        <div class="card-foot"><span>상세 보기</span><span>→</span></div>
+      </article>
+
+      <article class="card" onclick="openModal('wins')">
+        <div>
+          <div class="card-head">
+            <div class="card-title">🎁 당첨 · 체험단</div>
+            <span class="tag tag-pink">당첨 4건</span>
+          </div>
+          <ul class="card-list">
+            <li><span class="item-name">이학수 한옥집김치찜</span><span class="item-meta ok">~12/15</span></li>
+            <li><span class="item-name">라쉼 이중장벽크림</span><span class="item-meta warn">~12/8</span></li>
+            <li><span class="item-name">몽키버니 턱받이 2set</span><span class="item-meta">수령+2주</span></li>
+            <li><span class="item-name">교육부 상품권 1만 원</span><span class="item-meta">~12/25</span></li>
+          </ul>
+        </div>
+        <div class="card-foot"><span>상세 보기</span><span>→</span></div>
+      </article>
+
+      <article class="card" onclick="openModal('income')">
+        <div>
+          <div class="card-head">
+            <div class="card-title">🛍️ 수익 · 쇼커스</div>
+            <span class="tag tag-purple">계좌 미등록</span>
+          </div>
+          <ul class="card-list">
+            <li><span class="item-name">쇼커스 예상 수익</span><span class="item-meta ok">1,590원</span></li>
+            <li><span class="item-name">드시모네 5% 링크</span><span class="item-meta ok">연동완료</span></li>
+            <li><span class="item-name">N페이 포인트 잔액</span><span class="item-meta">45원</span></li>
+            <li><span class="item-name">보네우리 구매확정</span><span class="item-meta warn">~12/4</span></li>
+          </ul>
+        </div>
+        <div class="card-foot"><span>상세 보기</span><span>→</span></div>
+      </article>
+
+      <article class="card" onclick="openModal('coupang')">
+        <div>
+          <div class="card-head">
+            <div class="card-title">📦 쿠팡 · 생활</div>
+            <span class="tag tag-blue">140건</span>
+          </div>
+          <ul class="card-list">
+            <li><span class="item-name">11월 누적 지출</span><span class="item-meta">2,984,130원</span></li>
+            <li><span class="item-name">쿠페이 잔액</span><span class="item-meta ok">404,024원</span></li>
+            <li><span class="item-name">남구 장난감 반납</span><span class="item-meta warn">12/2</span></li>
+            <li><span class="item-name">삼성 토너 반품 기한</span><span class="item-meta warn">~12/3</span></li>
+          </ul>
+        </div>
+        <div class="card-foot"><span>상세 보기</span><span>→</span></div>
+      </article>
+
+      <article class="card" onclick="openModal('auto')">
+        <div>
+          <div class="card-head">
+            <div class="card-title">⚡ 자동화 루틴</div>
+            <span class="tag tag-green">가동중</span>
+          </div>
+          <ul class="card-list">
+            <li><span class="item-name">08:00 티스토리 2편</span><span class="item-meta ok">매일</span></li>
+            <li><span class="item-name">09:30 공모전·경품</span><span class="item-meta ok">매일</span></li>
+            <li><span class="item-name">10:00 29CM·리뷰노트</span><span class="item-meta ok">축소운영</span></li>
+            <li><span class="item-name">22:00 설문·유튜브경품</span><span class="item-meta ok">자동응모</span></li>
+          </ul>
+        </div>
+        <div class="card-foot"><span>상세 보기</span><span>→</span></div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      비서실장이 관리하는 개인정보 비공개 현황판이에요.<br />
+      사파리 공유 버튼 → <strong>홈 화면에 추가</strong>하면 앱처럼 열려요!
+    </footer>
+  </div>
+
+  <div id="modalBg" class="modal-bg" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <div id="modalTitle" class="modal-title">상세 정보</div>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const DETAILS = {
+      tistory: {
+        title: '📝 티스토리 (wise-hyeon)',
+        rows: [
+          ['2026년 연말정산 인적공제 총정리', '11/30 08:15 임시저장 → 10:36 공개 발행 완료 · 구글 색인 생성 요청 완료'],
+          ['가습기에 정수기 물 넣으면 안 되는 이유', '11/30 11:11 임시저장 → 11:16 공개 발행 완료 · 구글 색인 생성 요청 완료'],
+          ['다음(Daum) 검색 누락 고객센터 문의', '문의번호 1097768 접수 완료 · 12/1(화), 12/2(수) 14:00 답변 확인 예정'],
+          ['운영 방식 변경', '매일 아침 08:00 경제·세금 1편 + 생활·건강 반전 상식 1편(총 2편) 임시저장']
+        ]
+      },
+      naver: {
+        title: '🌿 네이버 블로그 (hyeon_e_)',
+        rows: [
+          ['온더힐 해운대 카페 (임시저장)', '곰돌이 케이크 대표사진 교체 · 사진 38장 매칭 · 인용구/가운데 정렬 F5 검증 완료 (카테고리/태그 지정 후 발행 필요)'],
+          ['부산 롯데월드 후기', '11/28 18:04 공개 발행 완료 (사진 31장 · 2,660자)'],
+          ['드시모네 유산균 1년 내돈내산', '11/27 14:04 공개 발행 완료 (쇼핑 커넥트 5% 상품 카드 2곳 연동 완료)'],
+          ['양산 키즈리움 · 램바란스 · 코코플라토', '임시저장 보관 중']
+        ]
+      },
+      wins: {
+        title: '🎁 당첨 내역 · 발표 대기',
+        rows: [
+          ['[당첨] 디너의여왕 이학수 한옥집김치찜 본점', '11/30 당첨! 체험기간 12/1~12/15 · 방문 2~3일 전 문자 예약(010-9040-8475, 14~16시) · 금요일 휴무'],
+          ['[당첨] 맘스홀릭 라쉼 아토리피드 장벽크림', '후기 마감 12/8(화) · 카페+블로그+인스타(@dearronii_ 임시 공개) 3종 후기'],
+          ['[당첨] 맘스홀릭 몽키버니 턱받이 2set', '수령 후 2주 이내 카페 1 + 블로그 1 후기'],
+          ['[당첨] 교육부 온라인 정책홍보 조사', '상품권 1만 원 · 사용 기한 12/25'],
+          ['[발표 대기] 체험단 4곳', '갓잇 해리단길점 · 디에이블 달맞이점(12/2 재확인) · 닥터펩티 2건(12/2) · 트루먼커피(12/2)']
+        ]
+      },
+      income: {
+        title: '🛍️ 수익화 · 쇼핑 커넥트',
+        rows: [
+          ['정산 계좌 등록 마감 안내', '매월 1~3일은 등록 불가! 11/30 오늘 안에 등록하시면 12월 정산 공백 없이 받을 수 있어요'],
+          ['쇼핑 커넥트 실적', '리틀펄리 1건 주문 (15,900원 · 예상 수익 1,590원) · 드시모네 5% 링크 연결 완료'],
+          ['네이버페이 포인트', '현재 잔액 45원 (오늘 클릭 적립 +45원) · 적립 예정 549원'],
+          ['보네우리 이니셜 키링 구매확정', '63,400원 · 12/4 자동확정 예정 (확정 549원 + 리뷰 최대 1,400원)']
+        ]
+      },
+      coupang: {
+        title: '📦 쿠팡 지출 · 생활 마감',
+        rows: [
+          ['11월 쿠팡 누적 (11/1~11/29)', '유효 구매 140건 · 총 2,984,130원 (취소·반품 19건 제외) · 쿠페이 잔액 404,024원'],
+          ['12/2(수) 남구 장난감도서관 반납', '12/1 10:00 · 12/2 09:00 알림 예약됨'],
+          ['12/3(목) 삼성 재생토너 반품 기한', '36,500원 중복 주문 1건 반품 여부 결정 필요']
+        ]
+      },
+      auto: {
+        title: '⚡ 비서실장 자동화 루틴',
+        rows: [
+          ['매일 08:00 티스토리 2편 임시저장', '경제·세금 1편 + 생활·건강 1편'],
+          ['매일 09:30 공모전 · 웹경품 · 핫딜', '무료 웹 경품 자동 응모 + 핫딜 비교'],
+          ['매일 10:00 체험단 (축소 운영)', '지그재그·무신사·네이버·카카오 중단 → 29CM·리뷰노트만 운영'],
+          ['매일 22:00 설문 · 유튜브 경품', '오늘부터 무인증 설문 바로 제출 + 유튜브 구독·댓글 경품(가전/상품권/기프티콘) 자동 응모!']
+        ]
+      }
+    };
+
+    function openModal(key) {
+      const data = DETAILS[key];
+      if (!data) return;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalBody').innerHTML = data.rows
+        .map(([t, d]) => `<div class="detail-row"><strong>${t}</strong><span>${d}</span></div>`)
+        .join('');
+      document.getElementById('modalBg').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBg').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
